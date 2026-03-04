@@ -7,8 +7,8 @@ Admin Login
 <?= $this->section('body_class') ?>admin-body<?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
-<div class="admin-container" style="display: flex; justify-content: center; align-items: center; min-height: 80vh;">
-    <div class="form-container" style=" margin: 0;">
+<div class="auth-wrapper">
+    <div class="form-container">
         <div style="text-align: center; margin-bottom: 2rem;">
             <h1 style="color: var(--primary-color);">Pizza King</h1>
             <p style="color: #666;">Login Portal</p>

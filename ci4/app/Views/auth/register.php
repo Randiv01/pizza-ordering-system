@@ -7,9 +7,8 @@ Admin Registration
 <?= $this->section('body_class') ?>admin-body<?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
-<div class="admin-container"
-    style="display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 2rem 0;">
-    <div class="form-container" style="max-width: 500px; margin: 0; padding: 2rem;">
+<div class="auth-wrapper">
+    <div class="form-container">
         <div style="text-align: center; margin-bottom: 2rem;">
             <h1 style="color: var(--primary-color);">Pizza King</h1>
             <p style="color: #666;">Register Portal</p>
