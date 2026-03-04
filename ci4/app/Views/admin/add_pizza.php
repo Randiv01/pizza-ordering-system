@@ -1,33 +1,38 @@
-<!DOCTYPE html>
-<html lang="en">
+<?= $this->extend('layouts/admin') ?>
 
-<head>
-    <meta charset="UTF-8">
-    <title>Pizza King - Add New Pizza</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" type="image/png" href="/favicon.ico">
+<?= $this->section('title') ?>Add New Pizza<?= $this->endSection() ?>
 
-    <link rel="stylesheet" href="<?= base_url('css/main.css') ?>">
-</head>
+<?= $this->section('content') ?>
+<div class="admin-page-wrapper">
 
-<body>
+    <!-- Admin Top Bar -->
+    <div class="admin-topbar">
+        <div class="admin-topbar-inner">
+            <div class="admin-topbar-left">
+                <a href="<?= base_url('admin/pizza/store') ?>" class="admin-back-link">
+                    &#8592; Back to Store
+                </a>
+                <span class="admin-breadcrumb-sep">/</span>
+                <span class="admin-breadcrumb-current">Add New Pizza</span>
+            </div>
+            <a href="<?= base_url('admin/pizza/store') ?>" class="admin-btn btn-admin-secondary">
+                Manage Store
+            </a>
+        </div>
+    </div>
 
-    <header>
-        <h1>Pizza King Admin</h1>
-        <nav>
-            <ul>
-                <li><a href="/">Home</a></li>
-                <li><a href="/shop">Shop</a></li>
-                <li><a href="/admin/pizza/store">Manage Store</a></li>
-                <li><a href="<?= base_url('logout') ?>"
-                        style="color: #666; background: #eee; padding: 5px 15px; border-radius: 20px;">Logout</a></li>
-            </ul>
-        </nav>
-    </header>
+    <!-- Page Content -->
+    <div class="admin-form-page">
+        <div class="admin-form-card">
 
-    <main>
-        <div class="form-container">
-            <h2>Make a New Pizza</h2>
+            <!-- Card Header -->
+            <div class="admin-form-card-header">
+                <div class="admin-form-card-icon">🍕</div>
+                <div>
+                    <h2 class="admin-form-card-title">Create New Pizza</h2>
+                    <p class="admin-form-card-subtitle">Fill in the details to add a new pizza to the menu</p>
+                </div>
+            </div>
 
             <?php if (session()->getFlashdata('error')): ?>
                 <div class="alert alert-error">
@@ -35,7 +40,7 @@
                 </div>
             <?php endif; ?>
 
-            <form action="/admin/pizza/store" method="POST" enctype="multipart/form-data">
+            <form action="/admin/pizza/store" method="POST" enctype="multipart/form-data" class="admin-pizza-form">
                 <?= csrf_field() ?>
 
                 <div class="form-group">
@@ -46,32 +51,52 @@
 
                 <div class="form-group">
                     <label for="description">Description</label>
-                    <textarea id="description" name="description" placeholder="Describe the pizza ingredients..."
+                    <textarea id="description" name="description" rows="4"
+                        placeholder="Describe the pizza ingredients and flavors..."
                         required><?= old('description') ?></textarea>
                 </div>
 
-                <div class="form-group">
-                    <label for="price">Price (Rs.)</label>
-                    <input type="number" id="price" name="price" step="0.01" placeholder="e.g., 1500.00" required
-                        value="<?= old('price') ?>">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="price">Price (Rs.)</label>
+                        <input type="number" id="price" name="price" step="0.01" min="0" placeholder="e.g., 1500.00"
+                            required value="<?= old('price') ?>">
+                    </div>
                 </div>
 
                 <div class="form-group">
                     <label for="image">Pizza Image</label>
-                    <input type="file" id="image" name="image" accept="image/*" required>
+                    <div class="file-upload-wrapper" id="fileUploadWrapper">
+                        <input type="file" id="image" name="image" accept="image/*" required class="file-upload-input"
+                            onchange="previewImage(event)">
+                        <div class="file-upload-placeholder" id="fileUploadPlaceholder">
+                            <span class="file-upload-icon">📷</span>
+                            <span>Click to upload or drag & drop</span>
+                            <span class="file-upload-hint">PNG, JPG, WEBP up to 5MB</span>
+                        </div>
+                        <img id="imagePreview" class="file-upload-preview" src="" alt="Preview" style="display:none;">
+                    </div>
                 </div>
 
-                <button type="submit" class="submit-btn">Save Pizza</button>
+                <div class="admin-form-actions">
+                    <a href="<?= base_url('admin/pizza/store') ?>" class="admin-btn btn-admin-secondary">Cancel</a>
+                    <button type="submit" class="admin-btn btn-admin-primary">Save Pizza</button>
+                </div>
             </form>
         </div>
-    </main>
+    </div>
+</div>
 
-    <footer>
-        <p>&copy;
-            <?= date('Y') ?> Pizza King. Admin Dashboard.
-        </p>
-    </footer>
-
-</body>
-
-</html>
+<script>
+    function previewImage(event) {
+        const preview = document.getElementById('imagePreview');
+        const placeholder = document.getElementById('fileUploadPlaceholder');
+        const file = event.target.files[0];
+        if (file) {
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = 'block';
+            placeholder.style.display = 'none';
+        }
+    }
+</script>
+<?= $this->endSection() ?>

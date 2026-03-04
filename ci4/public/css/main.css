@@ -675,8 +675,9 @@ th {
 }
 
 .admin-container {
-    max-width: 1200px;
+    max-width: 1280px;
     margin: 0 auto;
+    padding: 2rem 2rem;
 }
 
 .admin-header {
@@ -765,5 +766,320 @@ th {
     .menu-items,
     .footer-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   8. ADMIN PAGE UI (Store, Add Pizza, Edit Pizza)
+   ========================================================================== */
+
+/* Full-page wrapper that fills content area */
+.admin-page-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 80px);
+    background-color: var(--admin-bg);
+}
+
+/* Admin Top Bar (breadcrumb + actions) */
+.admin-topbar {
+    background: var(--white);
+    border-bottom: 1px solid #e8e8e8;
+    padding: 0.9rem 2rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.admin-topbar-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.admin-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    flex-wrap: wrap;
+}
+
+.admin-back-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: opacity 0.2s;
+}
+
+.admin-back-link:hover {
+    opacity: 0.75;
+}
+
+.admin-breadcrumb-sep {
+    color: #aaa;
+}
+
+.admin-breadcrumb-current {
+    color: #555;
+    font-weight: 500;
+}
+
+/* Admin Buttons */
+.admin-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-admin-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-admin-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(221, 72, 20, 0.3);
+}
+
+.btn-admin-secondary {
+    background: #f0f0f0;
+    color: #555;
+}
+
+.btn-admin-secondary:hover {
+    background: #e0e0e0;
+    color: #333;
+}
+
+/* Form page layout */
+.admin-form-page {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2.5rem 1.5rem;
+}
+
+/* Form card */
+.admin-form-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 620px;
+    padding: 2.5rem;
+    border-top: 5px solid var(--primary-color);
+}
+
+.admin-form-card-header {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.admin-form-card-icon {
+    font-size: 2.8rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.admin-form-card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin: 0 0 0.2rem;
+}
+
+.admin-form-card-subtitle {
+    font-size: 0.9rem;
+    color: #888;
+    margin: 0;
+}
+
+/* Admin pizza form tweaks */
+.admin-pizza-form .form-group label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #444;
+    margin-bottom: 0.4rem;
+}
+
+.admin-pizza-form .form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    resize: vertical;
+    min-height: 110px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+}
+
+.admin-pizza-form .form-group input:focus,
+.admin-pizza-form .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(221, 72, 20, 0.1);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.optional-label {
+    font-weight: 400;
+    color: #aaa;
+    font-size: 0.85rem;
+}
+
+/* File Upload Zone */
+.file-upload-wrapper {
+    border: 2px dashed #ddd;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    background: #fafafa;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.file-upload-wrapper:hover {
+    border-color: var(--primary-color);
+    background: #fff5f2;
+}
+
+.file-upload-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.file-upload-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    color: #888;
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+.file-upload-icon {
+    font-size: 2rem;
+    margin-bottom: 0.2rem;
+}
+
+.file-upload-hint {
+    font-size: 0.78rem;
+    color: #bbb;
+}
+
+.file-upload-preview {
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+/* Current image (edit page) */
+.current-image-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.current-pizza-image {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+    border: 2px solid #e0e0e0;
+}
+
+.current-image-label {
+    font-size: 0.85rem;
+    color: #888;
+    font-style: italic;
+}
+
+/* Form actions row */
+.admin-form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #f0f0f0;
+}
+
+.admin-form-actions .admin-btn {
+    padding: 0.7rem 1.8rem;
+    font-size: 0.95rem;
+}
+
+/* Admin Store (store.php) card */
+.admin-card {
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+    overflow: hidden;
+}
+
+.admin-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+/* Store page: admin-container padding override (store uses it directly) */
+.admin-body>.admin-container {
+    padding: 2rem;
+}
+
+@media (max-width: 640px) {
+    .admin-form-card {
+        padding: 1.5rem;
+    }
+
+    .admin-topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form-actions {
+        flex-direction: column-reverse;
     }
 }

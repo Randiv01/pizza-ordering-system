@@ -9,7 +9,6 @@
             <li><a href="/shop">Shop</a></li>
             <li><a href="/about">About</a></li>
             <?php if (session()->get('isLoggedIn')): ?>
-                <li><a href="<?= base_url('admin/pizza/store') ?>">Manage Store</a></li>
                 <li><a href="<?= base_url('logout') ?>"
                         style="color: #666; background: #eee; padding: 5px 15px; border-radius: 20px;">Logout</a></li>
             <?php else: ?>

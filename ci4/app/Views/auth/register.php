@@ -1,10 +1,6 @@
-<?= $this->extend('layouts/main') ?>
+<?= $this->extend('layouts/admin') ?>
 
-<?= $this->section('title') ?>
-Admin Registration
-<?= $this->endSection() ?>
-
-<?= $this->section('body_class') ?>admin-body<?= $this->endSection() ?>
+<?= $this->section('title') ?>Admin Registration<?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
 <div class="auth-wrapper">
